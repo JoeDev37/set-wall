@@ -1,41 +1,26 @@
-#!/usr/bin/env  node
+import os from 'node:os';
+import path from 'node:path';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
 
-// when initiate
-import * as p from '@clack/prompts';
-import color from 'picocolors';
+const configDir = path.join(os.homedir(), '.config', 'set-wall');
+const configPath = path.join(configDir, 'config.json');
 
-// accept path
-import { Command } from 'commander';
-import * as fs from 'node:fs';
-
-async function main(): Promise<any> {
-
-  p.intro(`${color.bgBlue(color.black(`Hello, Welcome to the ${color.bold(`set-wall`)}`))}`)
+async function checkPath(targetPath: string): Promise<boolean> {
+  try {
+    await access(targetPath, constants.F_OK);
+    return true;
+  } catch {
+    return false;
+  }
 }
-// main();
 
-const program = new Command();
-
-program
-  .argument('[path]', 'File or directory path to process')
-  .action(async (filePath?: string) => {
-    await main();
-
-    if (!filePath) {
-      const answer = await p.text({
-        message: 'Where is the image or folder?',
-        placeholder: './Pictures/wallpapers',
-      });
-
-      if (p.isCancel(answer)) {
-        p.cancel('Cancelled.');
-        process.exit(0);
-      }
-
-      filePath = answer;
-    }
-
-    console.log('Received Path:', filePath);
-  });
-
-await program.parseAsync(process.argv);
+async function loadConfig() {
+  if (!(await checkPath(configPath))) {
+    const defaults = { wallpaperDir: '' };
+    await mkdir(configDir, { recursive: true });
+    await writeFile(configPath, JSON.stringify(defaults, null, 2));
+    return defaults;
+  }
+  return JSON.parse(await readFile(configPath, 'utf8'));
+}
