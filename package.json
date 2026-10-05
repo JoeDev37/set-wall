@@ -11,11 +11,12 @@
   "keywords": [],
   "bin": "./index.ts",
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.4",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@clack/prompts": "^1.8.1",
+    "@inquirer/prompts": "^8.7.3",
     "commander": "^15.0.0",
     "picocolors": "^1.1.1"
   }
