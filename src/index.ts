@@ -56,6 +56,35 @@ async function listDirectoryContents(): Promise<any> {
       console.error("❌ An error occurred:", error.message);
     }
   }
+
+  async function validateImgFormat(dirPath: string): Promise<any> {
+    const imgExtensions: string[] = [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".gif",
+      ".webp",
+      ".svg",
+      ".bmp",
+    ];
+
+    try {
+      const files: string[] = await fs.readdir(dirPath);
+
+      const imgFiles = files.filter((file) => {
+        const ext = path.extname(file).toLocaleLowerCase();
+
+        return imgExtensions.includes(ext);
+      });
+
+      console.log(`image found: ${imgFiles}`);
+      return imgFiles;
+    } catch (err) {
+      console.error(`error reading ${err}`);
+    }
+  }
+
+  validateImgFormat("./path/to/your/images");
 }
 
 listDirectoryContents();
