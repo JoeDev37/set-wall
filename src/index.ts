@@ -1,4 +1,4 @@
-#!/usr/bin/env  node
+#!/usr/bin/env node
 
 // when initiate
 import * as p from "@clack/prompts";
@@ -8,14 +8,40 @@ import color from "picocolors";
 import { input } from "@inquirer/prompts";
 import * as fs from "node:fs/promises";
 import path from "node:path";
-import { error } from "node:console";
+import terminalImage from "terminal-image";
 
 async function intro(): Promise<any> {
   p.intro(
     `${color.bgBlue(color.black(`Hello, Welcome to the ${color.bold(`set-wall`)}`))}`,
   );
 }
-intro();
+
+async function validateImgFormat(dirPath: string): Promise<string[]> {
+  const imgExtensions: string[] = [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".webp",
+    ".svg",
+    ".bmp",
+  ];
+
+  try {
+    const files: string[] = await fs.readdir(dirPath);
+
+    const imgFiles = files.filter((file) => {
+      const ext = path.extname(file).toLowerCase();
+
+      return imgExtensions.includes(ext);
+    });
+
+    return imgFiles;
+  } catch (error: any) {
+    console.error(`Error reading directory: ${error.message}`);
+    return [];
+  }
+}
 
 async function listDirectoryContents(): Promise<any> {
   try {
@@ -24,19 +50,19 @@ async function listDirectoryContents(): Promise<any> {
       default: ".",
     });
 
-    const resolvedPath = path.relative(".", userInput);
+    const resolvedPath = path.resolve(userInput);
     const stats = await fs.stat(resolvedPath);
 
     if (!stats.isDirectory()) {
       console.error(`❌ Error: "${userInput}" is a file, not a directory.`);
-      // return
+      return;
     }
 
     const items = await fs.readdir(resolvedPath);
 
     if (items.length === 0) {
       console.log("📂 The directory is empty.");
-      // return
+      return;
     }
 
     console.log(`\n📂 Contents of: ${resolvedPath}`);
@@ -46,9 +72,31 @@ async function listDirectoryContents(): Promise<any> {
       const itemPath = path.join(resolvedPath, item);
       const itemStats = await fs.stat(itemPath);
       const prefix = itemStats.isDirectory() ? "📁" : "📄";
+
       console.log(`${prefix} ${item}`);
     }
+
     console.log("-----------------------------------");
+
+    const imgFiles = await validateImgFormat(resolvedPath);
+
+    if (imgFiles.length === 0) {
+      console.log("🖼️ No images found.");
+      return;
+    }
+
+    console.log(`\n🖼️ Images found: ${imgFiles.length}`);
+
+    for (const image of imgFiles) {
+      const imagePath = path.join(resolvedPath, image);
+
+      console.log(`\n${image}`);
+      const imageOutput = await terminalImage.file(imagePath, {
+        width: 40,
+        height: 40
+      });
+      console.log(imageOutput);
+    }
   } catch (error: any) {
     if (error.code === "ENOENT") {
       console.error("❌ Error: That path does not exist.");
@@ -56,35 +104,7 @@ async function listDirectoryContents(): Promise<any> {
       console.error("❌ An error occurred:", error.message);
     }
   }
-
-  async function validateImgFormat(dirPath: string): Promise<any> {
-    const imgExtensions: string[] = [
-      ".jpg",
-      ".jpeg",
-      ".png",
-      ".gif",
-      ".webp",
-      ".svg",
-      ".bmp",
-    ];
-
-    try {
-      const files: string[] = await fs.readdir(dirPath);
-
-      const imgFiles = files.filter((file) => {
-        const ext = path.extname(file).toLocaleLowerCase();
-
-        return imgExtensions.includes(ext);
-      });
-
-      console.log(`image found: ${imgFiles}`);
-      return imgFiles;
-    } catch (err) {
-      console.error(`error reading ${err}`);
-    }
-  }
-
-  validateImgFormat("./path/to/your/images");
 }
 
-listDirectoryContents();
+await intro();
+await listDirectoryContents();
