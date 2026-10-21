@@ -9,6 +9,8 @@ import { input } from "@inquirer/prompts";
 import * as fs from "node:fs/promises";
 import path from "node:path";
 import terminalImage from "terminal-image";
+import * as chk from "fs"
+//import { DiffieHellmanGroup } from "node:crypto";
 
 async function intro(): Promise<any> {
   p.intro(
@@ -97,6 +99,26 @@ async function listDirectoryContents(): Promise<any> {
       });
       console.log(imageOutput);
     }
+
+    const choose: string = await input({
+      message: `choose an image: `,
+      default: `random`
+    });
+
+    // put an image as a wallpaper if the user choose the image. Or choose randomely if the user says so(i don't know how to chose randomely though)
+    
+
+    if (choose === "random") {
+      console.log('Randomely chosen')
+    } else {
+      if (!chk.existsSync(choose)) {
+        console.log(`Error: The image "${choose}" does not exist.`)
+      } else {
+        console.log(`You chose: "${choose}"`)
+      }
+    }
+
+    
   } catch (error: any) {
     if (error.code === "ENOENT") {
       console.error("❌ Error: That path does not exist.");
