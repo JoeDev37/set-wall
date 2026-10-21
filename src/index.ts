@@ -109,12 +109,26 @@ async function listDirectoryContents(): Promise<any> {
     
 
     if (choose === "random") {
-      console.log('Randomely chosen')
-    } else {
-      if (!chk.existsSync(choose)) {
+      // console.log(`Randomely chosen: "${choose}"`);
+      const randomIndex = Math.floor(Math.random() * imgFiles.length);
+      const randomImg: any = imgFiles[randomIndex];
+
+      const imageThing = path.join(resolvedPath, randomImg);
+      const thatThing = await terminalImage.file(imageThing);
+
+      console.log(`Randomly choosen: ${randomImg}`);
+    }
+    else {
+      if (!chk.existsSync(resolvedPath)) {
         console.log(`Error: The image "${choose}" does not exist.`)
       } else {
         console.log(`You chose: "${choose}"`)
+
+        if (choose) {
+          const imagePath = path.join(resolvedPath, choose);
+          const imageOutput = await terminalImage.file(imagePath)
+          console.log(imageOutput)
+        }
       }
     }
 
