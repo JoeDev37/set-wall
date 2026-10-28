@@ -105,18 +105,18 @@ async function listDirectoryContents(): Promise<any> {
       default: `random`
     });
 
-    // put an image as a wallpaper if the user choose the image. Or choose randomely if the user says so(i don't know how to chose randomely though)
+    // put an image as a wallpaper if the user choose the image. Or choose randomly if the user says so(i don't know how to chose randomly though)
     
 
     if (choose === "random") {
-      // console.log(`Randomely chosen: "${choose}"`);
       const randomIndex = Math.floor(Math.random() * imgFiles.length);
       const randomImg: any = imgFiles[randomIndex];
 
       const imageThing = path.join(resolvedPath, randomImg);
       const thatThing = await terminalImage.file(imageThing);
 
-      console.log(`Randomly choosen: ${randomImg}`);
+      console.log( `\nRandomly choosen: ${randomImg}`);
+      console.log(thatThing);
     }
     else {
       if (!chk.existsSync(resolvedPath)) {
@@ -131,6 +131,10 @@ async function listDirectoryContents(): Promise<any> {
         }
       }
     }
+
+    // now that i manage to show the image in the terminal the next step would be changeing the wallpaper not just showing the image in the terminal.
+    // how do i do it? -to be honest i don't know. I just have the slightest idea how to do it.
+    // the only thing i know is that i need to communicate node with swaybg by using node:child_processer module. is that enough? -idk
 
     
   } catch (error: any) {
