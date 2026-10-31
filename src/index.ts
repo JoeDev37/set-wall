@@ -83,11 +83,11 @@ async function listDirectoryContents(): Promise<any> {
     const imgFiles = await validateImgFormat(resolvedPath);
 
     if (imgFiles.length === 0) {
-      console.log("🖼️ No images found.");
+      console.log("No images found.");
       return;
     }
 
-    console.log(`\n🖼️ Images found: ${imgFiles.length}`);
+    console.log(`\nImages found: ${imgFiles.length}`);
 
     for (const image of imgFiles) {
       const imagePath = path.join(resolvedPath, image);
