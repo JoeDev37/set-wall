@@ -1,6 +1,7 @@
 import { input } from "@inquirer/prompts";
 import * as fs from "node:fs/promises";
 import path from "node:path";
+import { setWallpaper } from "./wallpaper.ts";
 
 import {
   previewImage,
@@ -77,7 +78,8 @@ export async function listDirectoryContents(): Promise<void> {
     console.log(`You chose: "${choose}"`);
 
     const imagePath = path.join(resolvedPath, choose);
-    await previewImage(imagePath);
+    // await previewImage(imagePath);
+    setWallpaper(imagePath);
 
     // Next step: use node:child_process to communicate with swaybg
     // and set the selected image as the wallpaper.

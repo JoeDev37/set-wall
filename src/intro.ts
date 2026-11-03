@@ -12,7 +12,7 @@ const colors = {
 export function intro(): void {
   p.intro(
   //  `${colors.blue(colors.black(`Hello, Welcome to the ${colors.bold("set-wall")}`))}`,
-    `${colors.blue}${colors.bold} Hello, Welcome to ${colors.mauve}set-wall ${colors.reset}`,
+    `${colors.blue}${colors.bold} Welcome to ${colors.mauve}set-wall ${colors.reset}`,
   );
 }
 
