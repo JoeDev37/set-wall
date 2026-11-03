@@ -1,8 +1,10 @@
 
 // node:child_process thing
 
-import { spawn } from "node:child_process";
+import { execSync, spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
+import fs from "fs";
+import path from "node:path";
 
 let currentWallpaper: ChildProcess | null = null;
 
@@ -11,9 +13,15 @@ export function setWallpaper(imagePath: string): void {
     currentWallpaper.kill();
   }
 
+  execSync("pkill -x swaybg");
+
+  const targetPath = path.join(process.env.HOME || "/root", ".background");
+
+  fs.copyFileSync(imagePath, targetPath);
+
   const wallpaper = spawn("swaybg", [
     "-i",
-    imagePath,
+    targetPath,
     "-m",
     "fill",
   ], {
