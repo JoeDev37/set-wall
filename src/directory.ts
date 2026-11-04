@@ -27,17 +27,17 @@ export async function listDirectoryContents(): Promise<void> {
     const items = await fs.readdir(resolvedPath);
 
     if (items.length === 0) {
-      console.log("📂 The directory is empty.");
+      console.log(" The directory is empty.");
       return;
     }
 
-    console.log(`\n📂 Contents of: ${resolvedPath}`);
+    console.log(`\n Contents of: ${resolvedPath}`);
     console.log("-----------------------------------");
 
     for (const item of items) {
       const itemPath = path.join(resolvedPath, item);
       const itemStats = await fs.stat(itemPath);
-      const prefix = itemStats.isDirectory() ? "📁" : "📄";
+      const prefix = itemStats.isDirectory() ? " ": "";
 
       console.log(`${prefix} ${item}`);
     }
@@ -78,7 +78,7 @@ export async function listDirectoryContents(): Promise<void> {
     console.log(`You chose: "${choose}"`);
 
     const imagePath = path.join(resolvedPath, choose);
-    // await previewImage(imagePath);
+    await previewImage(imagePath);
     setWallpaper(imagePath);
 
     // Next step: use node:child_process to communicate with swaybg
