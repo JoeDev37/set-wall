@@ -5,14 +5,18 @@ import { setWallpaper } from "./wallpaper.ts";
 
 import {
   previewImage,
-  previewRandomImage,
+  //previewRandomImage,
   validateImgFormat,
 } from "./image-utils.ts";
+
+
+ import { PreviewRandomImage } from "./random-wallpaper.ts"
+
 
 export async function listDirectoryContents(): Promise<void> {
   try {
     const userInput: string = await input({
-      message: "Enter a folder path to list its contents:",
+      message: "Enter a folder path to list it's contents:",
       default: ".",
     });
 
@@ -29,6 +33,7 @@ export async function listDirectoryContents(): Promise<void> {
     if (items.length === 0) {
       console.log(" The directory is empty.");
       return;
+
     }
 
     console.log(`\n Contents of: ${resolvedPath}`);
@@ -37,7 +42,7 @@ export async function listDirectoryContents(): Promise<void> {
     for (const item of items) {
       const itemPath = path.join(resolvedPath, item);
       const itemStats = await fs.stat(itemPath);
-      const prefix = itemStats.isDirectory() ? " ": "";
+      const prefix = itemStats.isDirectory() ? " " : "";
 
       console.log(`${prefix} ${item}`);
     }

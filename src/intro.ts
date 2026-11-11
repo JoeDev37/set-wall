@@ -6,12 +6,12 @@ const colors = {
   mauve: "\x1b[38;2;203;166;247m",
   text: "\x1b[38;2;205;214;244m",
   reset: "\x1b[0m",
-  bold: "\x1b[1m",  
+  bold: "\x1b[1m",
 }
 
 export function intro(): void {
   p.intro(
-  //  `${colors.blue(colors.black(`Hello, Welcome to the ${colors.bold("set-wall")}`))}`,
+    //  `${colors.blue(colors.black(`Hello, Welcome to the ${colors.bold("set-wall")}`))}`,
     `${colors.blue}${colors.bold} Welcome to ${colors.mauve}set-wall ${colors.reset}`,
   );
 }

@@ -38,20 +38,20 @@ export async function previewImage(imagePath: string): Promise<void> {
   console.log(imageOutput);
 }
 
-export async function previewRandomImage(
-  dirPath: string,
-  imgFiles: string[],
-): Promise<void> {
-  const randomIndex = Math.floor(Math.random() * imgFiles.length);
-  const randomImg = imgFiles[randomIndex];
+// export async function previewRandomImage(
+//   dirPath: string,
+//   imgFiles: string[],
+// ): Promise<void> {
+//   const randomIndex = Math.floor(Math.random() * imgFiles.length);
+//   const randomImg = imgFiles[randomIndex];
 
-  if (!randomImg) {
-    return;
-  }
+//   if (!randomImg) {
+//     return;
+//   }
 
-  const imagePath = path.join(dirPath, randomImg);
-  const imageOutput = await terminalImage.file(imagePath);
+//   const imagePath = path.join(dirPath, randomImg);
+//   const imageOutput = await terminalImage.file(imagePath);
 
-  console.log(`\nRandomly chosen: ${randomImg}`);
-  console.log(imageOutput);
-}
+//   console.log(`\nRandomly chosen: ${randomImg}`);
+//   console.log(imageOutput);
+// }
