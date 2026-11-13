@@ -10,7 +10,7 @@ import {
 } from "./image-utils.ts";
 
 
- import { PreviewRandomImage } from "./random-wallpaper.ts"
+ import { previewRandomImage } from "./random-wallpaper.ts"
 
 
 export async function listDirectoryContents(): Promise<void> {

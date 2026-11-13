@@ -5,6 +5,7 @@ import { execSync, spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
 import fs from "fs";
 import path from "node:path";
+// import { DiffieHellmanGroup } from "node:crypto";
 
 let currentWallpaper: ChildProcess | null = null;
 
