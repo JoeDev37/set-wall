@@ -4,8 +4,10 @@
 // change wallpapers every one hour.
 
 // import * from "./image-utils.ts";
-import * as imageUtils from "./image-utils.ts";
-import path from "node:path"
+// import * as imageUtils from "./image-utils.ts";
+import path from "node:path";
+import terminalImage from "terminal-image";
+import { setWallpaper  } from "./wallpaper.ts";
 
 export async function previewRandomImage(
   dirPath: string,
@@ -19,9 +21,19 @@ export async function previewRandomImage(
   }
 
   const imagePath = path.join(dirPath, randomImg);
-  // const imageOutput = await terminalImage.file(imagePath);
-  const imageOutput = await imageUtils.validateImgFormat(imagePath);
-
+  const imageOutput = await terminalImage.file(imagePath);
+  
   console.log(`\nRandomly chosen: ${randomImg}`);
   console.log(imageOutput);
+
+
+  try {
+
+    setWallpaper(imagePath)
+    console.log('wallpaper changed successfully!!')
+    
+  } catch(err) {
+    console.log(`oops: ${err}`);
+  }
+  
 }
