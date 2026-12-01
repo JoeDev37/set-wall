@@ -62,7 +62,7 @@ export async function listDirectoryContents(): Promise<void> {
       const imagePath = path.join(resolvedPath, image);
 
       console.log(`\n${image}`);
-      await previewImage(imagePath);
+      // await previewImage(imagePath); this part help the image to be listed on the terminal 
     }
 
     const choose: string = await input({
@@ -96,12 +96,12 @@ export async function listDirectoryContents(): Promise<void> {
       "code" in error &&
       error.code === "ENOENT"
     ) {
-      console.error("❌ Error: That path does not exist.");
+      console.error("Error: That path does not exist.");
       return;
     }
 
     const message = error instanceof Error ? error.message : String(error);
 
-    console.error("❌ An error occurred:", message);
+    console.error("An error occurred:", message);
   }
 }
